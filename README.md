@@ -28,7 +28,7 @@ bpjs-tb-community-detection/
 - **Study cohort:** 10,823 members with an ICD-10 A15–A19 code in any diagnosis field (FKP14A, PNK13A, FKL15A, FKL17A, FKL24A) on an encounter dated 2024 (10,839 if encounters dated late 2023 are also counted).
 - **Main network:** 9,062 patients with at least one tie, 36,123 weighted edges, 464 connected components (largest: 3,078 patients, 15,135 edges).
 - **Household ties are rare:** of the 10,710 households in the cohort, only 303 (2.8%) have two or more members in the sample, because BPJS samples individuals; among these, 104 (34.3%) contain two or more TB-coded patients. Household ties are 420 of 36,123 edges (1.2%).
-- **Data are not included.** Data are not included. They were obtained from BPJS Kesehatan under a signed data-use agreement that prohibits redistribution; researchers can request the sample data from BPJS Kesehatan.
+- **Data are not included.** They were obtained from BPJS Kesehatan under a signed data-use agreement that prohibits redistribution; researchers can request the sample data from BPJS Kesehatan.
 
 ## Methodology
 
@@ -59,11 +59,13 @@ Main network (`R1R2_weighted`). Runtime: Google Colab, AMD EPYC 7B12, single thr
 Runs of 9 Dec 2026; *label propagation from the 26 Nov 2026 run on the same CPU type.
 
 - Louvain, Leiden and Girvan–Newman with the global cut gave nearly the same partition (ARI 0.91–0.97). Louvain and Leiden reached it in under 0.05 s, about 3,300–5,300 times faster than Girvan–Newman.
-- For Girvan–Newman, the cut rule changed the result more than the algorithm: cutting each component at its own modularity maximum gave 1,367 communities (Q 0.893), a consequence of the resolution limit of modularity.
+- For Girvan–Newman, the cut rule changed the result more than the algorithm: cutting each component at its own modularity maximum gave 1,367 communities (Q 0.893), related to the modularity penalty term, which depends on the total weight used
 - Label propagation found smaller groups and agreed least with the other methods (ARI 0.53–0.56).
 - Observed modularity far exceeded a degree-preserving null model (0.989 vs 0.350 ± 0.003; largest component alone 0.966 vs 0.311 ± 0.002). Only 13% of communities coincide with a single district × ICD-10 clique. The Leiden partition was stable across edge weights (ARI 0.97–0.98) and Z-code handling (ARI 0.991).
 - Building the network from the five tables took about 20 s, longer than any of the fast algorithms.
-
+- Sensitivity to the edge definition (`net_10`): merging the TB codes A15–A19 into one block nearly doubled the R2 pairs (68,301 against 35,790) and reduced the Leiden partition from 518 to 437 communities (Q 0.989), with ARI 0.829 against the main partition.
+- Infomap (map equation, edge weights as flow, one seed) found 699 communities (largest 54, Q 0.973) and agreed less with Leiden (ARI 0.619; 0.628 on the merged-block network). Infomap is intended for data in which links represent movement; our ties are pairwise relations.
+  
 ## How to run
 
 ```bash
