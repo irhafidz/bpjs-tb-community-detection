@@ -19,8 +19,6 @@ The study builds patient–patient networks from the **BPJS Kesehatan 2024 tuber
 bpjs-tb-community-detection/
 ├── pipeline/   # config, data loading, network construction, one script per algorithm, notebooks 00–09
 ├── figures/    # high-resolution figures from the paper
-├── results/    # aggregate tables (CSV/TeX); no patient-level data
-├── docs/       # interpretation notes per pipeline step
 └── README.md   # project introduction
 ```
 
