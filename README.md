@@ -27,7 +27,7 @@ bpjs-tb-community-detection/
 - **BPJS Kesehatan 2024 TB sample:** 118,747 members in five tables (membership, FKTP capitation visits, FKTP non-capitation visits, FKRTL hospital visits, FKRTL secondary diagnoses). Members entered the sample in 2022, 2023 or 2024 (the year of a TB diagnosis) and are followed up; the release contains their 2024 claims.
 - **Study cohort:** 10,823 members with an ICD-10 A15–A19 code in any diagnosis field (FKP14A, PNK13A, FKL15A, FKL17A, FKL24A) on an encounter dated 2024 (10,839 if encounters dated late 2023 are also counted).
 - **Main network:** 9,062 patients with at least one tie, 36,123 weighted edges, 464 connected components (largest: 3,078 patients, 15,135 edges).
-- - **Household ties are rare:** of the 10,710 households in the cohort, only 303 (2.8%) have two or more members in the sample (266 with two, 28 with three, 5 with four and 4 with five), because BPJS samples individuals. Household ties are 420 of 36,123 edges (1.2%).
+- **Household ties are rare:** of the 10,710 households in the cohort, only 303 (2.8%) have two or more members in the sample, because BPJS samples individuals; among these, 104 (34.3%) contain two or more TB-coded patients (96 with two, 7 with three, 1 with four). Household ties are 420 of 36,123 edges (1.2%).
 - **Data are not included.** They were obtained from BPJS Kesehatan under a signed data-use agreement that prohibits redistribution; researchers can request the sample data from BPJS Kesehatan.
 
 ## Methodology
