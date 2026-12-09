@@ -28,7 +28,7 @@ bpjs-tb-community-detection/
 - **Study cohort:** 10,823 members with an ICD-10 A15–A19 code in any diagnosis field (FKP14A, PNK13A, FKL15A, FKL17A, FKL24A) on an encounter dated 2024 (10,839 if encounters dated late 2023 are also counted).
 - **Main network:** 9,062 patients with at least one tie, 36,123 weighted edges, 464 connected components (largest: 3,078 patients, 15,135 edges).
 - **Household ties are rare:** of the 10,710 households in the cohort, only 303 (2.8%) have two or more members in the sample, because BPJS samples individuals; among these, 104 (34.3%) contain two or more TB-coded patients. Household ties are 420 of 36,123 edges (1.2%).
-- **Data are not included.** The sample data are available on request from BPJS Kesehatan (Open Data BPJS Kesehatan) under a data use agreement. Participant and family IDs are de-identified by BPJS. This repository holds code, aggregate results and figures only.
+- **Data are not included.** Data are not included. They were obtained from BPJS Kesehatan under a signed data-use agreement that prohibits redistribution; researchers can request the sample data from BPJS Kesehatan.
 
 ## Methodology
 
