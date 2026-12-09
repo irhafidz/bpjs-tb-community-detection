@@ -1,1 +1,15 @@
+# Figures
 
+Figures of the paper *"Comparing Four Community Detection Algorithms on a Two-Relation Patient Network from Tuberculosis Claims of Indonesia's National Health Insurance"* (TAIMMA 2027). Figure numbers and captions follow the submitted paper. The figures contain no patient identifiers.
+
+| Paper figure | File | Caption in the paper | Made by |
+|---|---|---|---|
+| Fig. 1 | `pipeline.png` | From claims to communities. Five linked tables give a cohort of 10,823 patients, which with their sampled household members makes 11,063 candidate nodes; 9,062 of them have at least one tie. Two kinds of keys are turned into a patient–patient network by projection, on which the four algorithms are compared. | TikZ (paper source) |
+| Fig. 2 | `fig2_relations.png` | Construction of the weighted patient network. Household ties (R1) have weight 1.0, ties from the same clinic district and three-character ICD-10 code (R2) have weight 0.5, and pairs with both receive 1.5. Every shared (district, ICD-10) key forms a clique. | LaTeX (paper source) |
+| Fig. 3 | `fig3_network_by_algo.png` | Largest connected component of the main network (3,078 patients) under (a) Leiden, (b) label propagation, (c) Girvan–Newman cut per component and (d) Girvan–Newman with the global cut. The layout is the same in every panel. The three largest communities of each panel are coloured, so the same colour in two panels need not mean the same community. | `net_07b` |
+| Fig. 4 | `fig4_gn_cut_rules.png` | Girvan–Newman on six sample components of the main network, with the same layout in both rows. (a) Each dendrogram cut at its own component's modularity maximum; (b) cut at the maximum of the whole network's modularity, the objective of Louvain and Leiden. Shaded outlines mark communities. | `net_07c` |
+| Fig. 5 | `fig5_community_sizes.png` | Community size distribution of four partitions of the main network. Louvain, Leiden and Girvan–Newman with the global cut nearly coincide; label propagation has many mid-sized and almost no large communities. | `net_07` |
+| Fig. 6 | `fig6_ari_construction_vs_algorithm.png` / `.pdf` | Agreement of alternative partitions with the main Leiden partition (R2 weight 0.5, exact ICD-10 code), measured by ARI. Circle: Infomap on the main network; squares: other R2 weight; triangles: A15–A19 merged into one block (Leiden and Infomap, both compared with the main Leiden partition); diamonds: external partitions. Louvain (ARI 0.972) is given in the text. | `net_10` |
+| Fig. 7 | `fig7_icd_composition.png` | ICD-10 composition of the 15 largest Leiden communities: share of each community's patients with the code on a primary-care visit (%). Rows are labelled by the community's main district of residence and size. | `net_07` |
+
+File names `fig1`–`fig6` keep the numbering of the working versions; the paper numbering in the first column is the one to cite. To regenerate a figure, run the notebook named in the last column in Google Colab after `net_01` has built the networks (see `pipeline/`).
