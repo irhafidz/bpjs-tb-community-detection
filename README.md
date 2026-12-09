@@ -11,6 +11,8 @@ This repository accompanies the paper **"Comparing Four Community Detection Algo
 
 The study builds patient–patient networks from the **BPJS Kesehatan 2024 tuberculosis (TB) sample** and compares four community detection algorithms on the same weighted network: **Louvain, Leiden, label propagation and Girvan–Newman**. Patients are linked by two relations: living in the same household, and visiting a primary-care clinic (FKTP) in the same district with the same diagnosis. The algorithms are compared on modularity, community size, stability across random seeds, agreement with each other, runtime and robustness.
 
+![From claims to communities](figures/pipeline.png)
+
 ## Repository structure
 
 ```
@@ -65,6 +67,8 @@ Runs of 9 Dec 2026; *label propagation from the 26 Nov 2026 run on the same CPU 
 - Building the network from the five tables took about 20 s, longer than any of the fast algorithms.
 - Sensitivity to the edge definition (`net_10`): merging the TB codes A15–A19 into one block nearly doubled the R2 pairs (68,301 against 35,790) and reduced the Leiden partition from 518 to 437 communities (Q 0.989), with ARI 0.829 against the main partition.
 - Infomap (map equation, edge weights as flow, one seed) found 699 communities (largest 54, Q 0.973) and agreed less with Leiden (ARI 0.619; 0.628 on the merged-block network). Infomap is intended for data in which links represent movement; our ties are pairwise relations.
+  
+![Agreement of alternative partitions with the main Leiden partition](figures/fig6_ari_construction_vs_algorithm.png)
   
 ## How to run
 
